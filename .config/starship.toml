@@ -40,22 +40,23 @@ $status\
 $time\
 $line_break$character"""
 
-palette = 'catppuccin_mocha'
+palette = 'monokai_pro'
 
-# Catppuccin Mocha (https://catppuccin.com/palette), shared with .config/wezterm/wezterm.lua.
-# Semantic c_* names map onto Catppuccin colors so the modules below stay flavor-agnostic.
-[palettes.catppuccin_mocha]
-c_bg = '#11111b'      # crust
-c_surface = '#313244' # surface0
-c_muted = '#6c7086'   # overlay0
-c_subtle = '#a6adc8'  # subtext0
-c_fg = '#cdd6f4'      # text
-c_accent = '#cba6f7'  # mauve
-c_green = '#a6e3a1'   # green
-c_red = '#f38ba8'     # red
-c_yellow = '#f9e2af'  # yellow
-c_blue = '#89b4fa'    # blue
-c_peach = '#fab387'   # peach
+# Monokai Pro, default "pro" filter (same palette as loctvl842/monokai-pro.nvim),
+# shared with .config/wezterm/wezterm.lua and Neovim.
+[palettes.monokai_pro]
+c_bg = '#221f22'      # dark1
+c_surface = '#403e41' # dimmed5
+c_muted = '#727072'   # dimmed3
+c_subtle = '#c1c0c0'  # dimmed1
+c_fg = '#fcfcfa'      # text
+c_accent = '#ffd866'  # accent3 (yellow)
+c_red = '#ff6188'     # accent1
+c_orange = '#fc9867'  # accent2
+c_yellow = '#ffd866'  # accent3
+c_green = '#a9dc76'   # accent4
+c_cyan = '#78dce8'    # accent5
+c_purple = '#ab9df2'  # accent6
 
 [fill]
 symbol = " "
@@ -117,7 +118,7 @@ style_root = 'bg:c_surface fg:c_red bold'
 format = '[ $user ]($style)'
 
 [directory]
-style = 'bg:c_surface fg:c_blue bold'
+style = 'bg:c_surface fg:c_cyan bold'
 format = '[ $path ]($style)([$read_only ]($read_only_style))'
 truncation_length = 3
 truncation_symbol = "…/"
@@ -294,7 +295,7 @@ format = '[ $time]($style)'
 [cmd_duration]
 min_time = 800
 format = '[󱎫 $duration]($style) '
-style = 'fg:c_peach'
+style = 'fg:c_orange'
 
 [status]
 disabled = false

@@ -1,31 +1,60 @@
 local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
--- Catppuccin Mocha (https://catppuccin.com/palette), shared with .config/starship.toml
+-- Monokai Pro, default "pro" filter (same palette as loctvl842/monokai-pro.nvim),
+-- shared with .config/starship.toml and Neovim. WezTerm's built-in
+-- "Monokai Pro (Gogh)" uses a lighter #363537 background, so it's defined here.
 local palette = {
-    crust    = "#11111b",
-    mantle   = "#181825",
-    base     = "#1e1e2e",
-    surface0 = "#313244",
-    surface1 = "#45475a",
-    overlay0 = "#6c7086",
-    subtext0 = "#a6adc8",
-    text     = "#cdd6f4",
-    mauve    = "#cba6f7",
+    dark2      = "#19181a",
+    dark1      = "#221f22",
+    background = "#2d2a2e",
+    text       = "#fcfcfa",
+    red        = "#ff6188", -- accent1
+    orange     = "#fc9867", -- accent2
+    yellow     = "#ffd866", -- accent3
+    green      = "#a9dc76", -- accent4
+    cyan       = "#78dce8", -- accent5
+    purple     = "#ab9df2", -- accent6
+    dimmed1    = "#c1c0c0",
+    dimmed2    = "#939293",
+    dimmed3    = "#727072",
+    dimmed4    = "#5b595c",
+    dimmed5    = "#403e41",
 }
 
--- WezTerm ships Catppuccin; only the tab bar is overridden to match the prompt
-local scheme = wezterm.color.get_builtin_schemes()["Catppuccin Mocha"]
-scheme.tab_bar = {
-    background = palette.crust,
-    active_tab = { bg_color = palette.surface0, fg_color = palette.mauve, intensity = "Bold" },
-    inactive_tab = { bg_color = palette.crust, fg_color = palette.overlay0 },
-    inactive_tab_hover = { bg_color = palette.mantle, fg_color = palette.subtext0 },
-    new_tab = { bg_color = palette.crust, fg_color = palette.overlay0 },
-    new_tab_hover = { bg_color = palette.mantle, fg_color = palette.mauve },
+config.color_schemes = {
+    ["Monokai Pro"] = {
+        foreground      = palette.text,
+        background      = palette.background,
+        cursor_bg       = palette.text,
+        cursor_fg       = palette.background,
+        cursor_border   = palette.text,
+        compose_cursor  = palette.orange,
+        selection_bg    = palette.dimmed4,
+        selection_fg    = palette.text,
+        scrollbar_thumb = palette.dimmed5,
+        split           = palette.dimmed5,
+        -- black, red, green, yellow, blue, magenta, cyan, white
+        -- (Monokai Pro has no blue; orange takes that slot, as in the official ports)
+        ansi = {
+            palette.dimmed5, palette.red, palette.green, palette.yellow,
+            palette.orange, palette.purple, palette.cyan, palette.text,
+        },
+        brights = {
+            palette.dimmed3, palette.red, palette.green, palette.yellow,
+            palette.orange, palette.purple, palette.cyan, palette.text,
+        },
+        tab_bar = {
+            background = palette.dark1,
+            active_tab = { bg_color = palette.background, fg_color = palette.yellow, intensity = "Bold" },
+            inactive_tab = { bg_color = palette.dark1, fg_color = palette.dimmed3 },
+            inactive_tab_hover = { bg_color = palette.background, fg_color = palette.dimmed1 },
+            new_tab = { bg_color = palette.dark1, fg_color = palette.dimmed3 },
+            new_tab_hover = { bg_color = palette.background, fg_color = palette.yellow },
+        },
+    },
 }
-config.color_schemes = { ["Catppuccin Mocha"] = scheme }
-config.color_scheme = "Catppuccin Mocha"
+config.color_scheme = "Monokai Pro"
 
 wezterm.on("gui-startup", function(cmd)
     local screen            = wezterm.gui.screens().active
@@ -128,7 +157,7 @@ config.keys = {
     },
 }
 
--- Background: Catppuccin base at 70% opacity, blurred (color comes from the scheme's bg)
+-- Background: Monokai Pro at 70% opacity, blurred (color comes from the scheme's bg)
 config.window_background_opacity = 0.70
 config.macos_window_background_blur = 40
 
@@ -138,13 +167,13 @@ config.window_frame = {
     border_right_width = 2,
     border_bottom_height = 2,
     border_top_height = 2,
-    border_left_color = palette.surface1,
-    border_right_color = palette.surface1,
-    border_bottom_color = palette.surface1,
-    border_top_color = palette.surface1,
+    border_left_color = palette.dimmed5,
+    border_right_color = palette.dimmed5,
+    border_bottom_color = palette.dimmed5,
+    border_top_color = palette.dimmed5,
     -- Tab bar strip (shown when more than one tab is open)
-    active_titlebar_bg = palette.crust,
-    inactive_titlebar_bg = palette.crust,
+    active_titlebar_bg = palette.dark1,
+    inactive_titlebar_bg = palette.dark1,
 }
 
 -- Misc Configurations
