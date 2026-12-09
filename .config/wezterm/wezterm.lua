@@ -1,58 +1,31 @@
 local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
--- Drknss: old-school black, greys, red and green (shared with .config/starship.toml)
+-- Catppuccin Mocha (https://catppuccin.com/palette), shared with .config/starship.toml
 local palette = {
-    bg        = "#000000",
-    bg1       = "#0d0d0d",
-    surface   = "#1a1a1a",
-    border    = "#2e2e2e",
-    muted     = "#6b6b6b",
-    subtle    = "#a3a3a3",
-    fg        = "#d9d9d9",
-    red       = "#e5332a",
-    red_hi    = "#ff3b2f",
-    green     = "#4dd44d",
-    green_hi  = "#7cff7c",
-    olive     = "#b8b84a", -- stands in for yellow
-    olive_hi  = "#d7d76a",
-    sea       = "#52b788", -- stands in for cyan
-    sea_hi    = "#74d6a4",
+    crust    = "#11111b",
+    mantle   = "#181825",
+    base     = "#1e1e2e",
+    surface0 = "#313244",
+    surface1 = "#45475a",
+    overlay0 = "#6c7086",
+    subtext0 = "#a6adc8",
+    text     = "#cdd6f4",
+    mauve    = "#cba6f7",
 }
 
-config.color_schemes = {
-    ["Drknss"] = {
-        foreground    = palette.fg,
-        background    = palette.bg,
-        cursor_bg     = palette.green,
-        cursor_fg     = palette.bg,
-        cursor_border = palette.green,
-        compose_cursor = palette.red,
-        selection_bg  = "#333333",
-        selection_fg  = palette.fg,
-        scrollbar_thumb = palette.border,
-        split         = palette.border,
-        -- black, red, green, yellow, blue, magenta, cyan, white:
-        -- blue and magenta are greys, yellow/cyan are green-family shades
-        ansi = {
-            palette.surface, palette.red, palette.green, palette.olive,
-            "#8c8c8c", "#a6a6a6", palette.sea, "#c8c8c8",
-        },
-        brights = {
-            "#4d4d4d", palette.red_hi, palette.green_hi, palette.olive_hi,
-            "#b3b3b3", "#cccccc", palette.sea_hi, "#ffffff",
-        },
-        tab_bar = {
-            background = palette.bg,
-            active_tab = { bg_color = palette.surface, fg_color = palette.green, intensity = "Bold" },
-            inactive_tab = { bg_color = palette.bg, fg_color = palette.muted },
-            inactive_tab_hover = { bg_color = palette.bg1, fg_color = palette.subtle },
-            new_tab = { bg_color = palette.bg, fg_color = palette.muted },
-            new_tab_hover = { bg_color = palette.bg1, fg_color = palette.green },
-        },
-    },
+-- WezTerm ships Catppuccin; only the tab bar is overridden to match the prompt
+local scheme = wezterm.color.get_builtin_schemes()["Catppuccin Mocha"]
+scheme.tab_bar = {
+    background = palette.crust,
+    active_tab = { bg_color = palette.surface0, fg_color = palette.mauve, intensity = "Bold" },
+    inactive_tab = { bg_color = palette.crust, fg_color = palette.overlay0 },
+    inactive_tab_hover = { bg_color = palette.mantle, fg_color = palette.subtext0 },
+    new_tab = { bg_color = palette.crust, fg_color = palette.overlay0 },
+    new_tab_hover = { bg_color = palette.mantle, fg_color = palette.mauve },
 }
-config.color_scheme = "Drknss"
+config.color_schemes = { ["Catppuccin Mocha"] = scheme }
+config.color_scheme = "Catppuccin Mocha"
 
 wezterm.on("gui-startup", function(cmd)
     local screen            = wezterm.gui.screens().active
@@ -155,7 +128,7 @@ config.keys = {
     },
 }
 
--- Background: black at 70% opacity, blurred (color comes from the scheme's bg)
+-- Background: Catppuccin base at 70% opacity, blurred (color comes from the scheme's bg)
 config.window_background_opacity = 0.70
 config.macos_window_background_blur = 40
 
@@ -165,13 +138,13 @@ config.window_frame = {
     border_right_width = 2,
     border_bottom_height = 2,
     border_top_height = 2,
-    border_left_color = palette.border,
-    border_right_color = palette.border,
-    border_bottom_color = palette.border,
-    border_top_color = palette.border,
+    border_left_color = palette.surface1,
+    border_right_color = palette.surface1,
+    border_bottom_color = palette.surface1,
+    border_top_color = palette.surface1,
     -- Tab bar strip (shown when more than one tab is open)
-    active_titlebar_bg = palette.bg,
-    inactive_titlebar_bg = palette.bg,
+    active_titlebar_bg = palette.crust,
+    inactive_titlebar_bg = palette.crust,
 }
 
 -- Misc Configurations

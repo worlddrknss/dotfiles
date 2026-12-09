@@ -348,7 +348,7 @@ bindkey '\e[1;P1' toggle_k8s_widget
 # Cosmetic
 # ============================================================
 # [[ -o interactive ]] && fastfetch
-# [[ -o interactive ]] && figlet "WorldDrknss"
+# [[ -o interactive ]] && figlet "$USER"
 # ============================================================
 # Zoxide (after everything that touches chpwd/precmd)
 # ============================================================
@@ -375,3 +375,5 @@ fi
 if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
   source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
+# Created by `pipx` on 2026-10-15 22:16:14
+export PATH="$PATH:$HOME/.local/bin"

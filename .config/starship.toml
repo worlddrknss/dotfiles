@@ -40,19 +40,22 @@ $status\
 $time\
 $line_break$character"""
 
-palette = 'drknss'
+palette = 'catppuccin_mocha'
 
-# Drknss: old-school black, greys, red and green (shared with .config/wezterm/wezterm.lua)
-[palettes.drknss]
-c_bg = '#000000'
-c_surface = '#1a1a1a'
-c_muted = '#6b6b6b'
-c_subtle = '#a3a3a3'
-c_fg = '#d9d9d9'
-c_accent = '#4dd44d'
-c_green = '#4dd44d'
-c_red = '#e5332a'
-c_olive = '#b8b84a'
+# Catppuccin Mocha (https://catppuccin.com/palette), shared with .config/wezterm/wezterm.lua.
+# Semantic c_* names map onto Catppuccin colors so the modules below stay flavor-agnostic.
+[palettes.catppuccin_mocha]
+c_bg = '#11111b'      # crust
+c_surface = '#313244' # surface0
+c_muted = '#6c7086'   # overlay0
+c_subtle = '#a6adc8'  # subtext0
+c_fg = '#cdd6f4'      # text
+c_accent = '#cba6f7'  # mauve
+c_green = '#a6e3a1'   # green
+c_red = '#f38ba8'     # red
+c_yellow = '#f9e2af'  # yellow
+c_blue = '#89b4fa'    # blue
+c_peach = '#fab387'   # peach
 
 [fill]
 symbol = " "
@@ -73,7 +76,7 @@ error_symbol = '[❯](bold fg:c_red)'
 vimcmd_symbol = '[❮](bold fg:c_green)'
 vimcmd_replace_one_symbol = '[❮](bold fg:c_red)'
 vimcmd_replace_symbol = '[❮](bold fg:c_red)'
-vimcmd_visual_symbol = '[❮](bold fg:c_olive)'
+vimcmd_visual_symbol = '[❮](bold fg:c_yellow)'
 
 # ─────────────────────────────────────────────
 # IDENTITY / CONTEXT
@@ -114,7 +117,7 @@ style_root = 'bg:c_surface fg:c_red bold'
 format = '[ $user ]($style)'
 
 [directory]
-style = 'bg:c_surface fg:c_green bold'
+style = 'bg:c_surface fg:c_blue bold'
 format = '[ $path ]($style)([$read_only ]($read_only_style))'
 truncation_length = 3
 truncation_symbol = "…/"
@@ -251,7 +254,7 @@ symbol = "󰄬 "
 
 [[kubernetes.contexts]]
 context_pattern = ".*stage.*"
-style = 'bg:c_surface fg:c_olive'
+style = 'bg:c_surface fg:c_yellow'
 symbol = "󰀦 "
 
 [[kubernetes.contexts]]
@@ -291,7 +294,7 @@ format = '[ $time]($style)'
 [cmd_duration]
 min_time = 800
 format = '[󱎫 $duration]($style) '
-style = 'fg:c_olive'
+style = 'fg:c_peach'
 
 [status]
 disabled = false

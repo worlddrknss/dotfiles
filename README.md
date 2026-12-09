@@ -34,7 +34,7 @@ doesn't fit.
 - **Shell**: Zsh with Starship prompt, autosuggestions, as-you-type completion, syntax highlighting, fzf and zoxide
 - **Editor**: Neovim with LSP (Bash, CSS, JS/TS, Go, Lua), treesitter, Telescope, format-on-save and git integration; VS Code installed alongside
 - **Terminal**: WezTerm with splits and pane navigation
-- **Theme**: *Drknss*, an old-school black, grey, red and green palette shared by WezTerm (`wezterm.lua`), the Starship prompt (`starship.toml`) and Neovim (`colors/drknss.lua`). The terminal is 70% opaque black with blur, and Neovim's background is transparent so it shows through
+- **Theme**: *Catppuccin Mocha* for WezTerm (`wezterm.lua`) and the Starship prompt (`starship.toml`); Neovim keeps the custom *Drknss* colorscheme (`colors/drknss.lua`). The terminal is 70% opaque with blur, and Neovim's background is transparent so it shows through
 - **CLI tools**: `eza`, `bat`, `ripgrep`, `fd`, GNU grep, OpenSSL 3, `delta`, `lazygit`, `xh`, `tldr` and more
 - **Kubernetes**: `kubectl` aliases, `k9s`, `stern`, krew `ctx`/`ns`, and a prompt toggle for the current context
 - **Runtimes**: node, go, bun, python and rust managed by mise
